@@ -1,0 +1,25 @@
+# 复制为项目根目录下的 application-local.properties，再填写本机配置。
+# application-local.properties 已被 Git 忽略，禁止提交真实密钥。
+
+# 千问模型
+qwen.api-key=填写千问API密钥
+qwen.image.api-key=${qwen.api-key}
+
+# MySQL
+spring.datasource.password=填写本机MySQL密码
+
+# 微信会话加密密钥。已经登录过的设备必须继续使用原来的值。
+agent.wechat.session-secret=填写长期固定的高强度随机密钥
+
+# 管理页面账号
+spring.security.user.name=admin
+spring.security.user.password=填写管理密码
+
+# 可选工具密钥
+news.api-key=
+oil.api-key=
+mobile.api-key=
+amap.api-key=
+steam.api-key=
+steam.steam-id=
+serpapi.api-key=
