@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录智能助手</title>
+    <style>
+        :root { color-scheme:light; --ink:#1f2329; --muted:#6b7280; --faint:#9ca3af; --line:#e5e7eb; --primary:#4d6bfe; --primary-dark:#3b5bdb; --field:#f9fafb; }
+        * { box-sizing:border-box; }
+        body { margin:0; min-height:100vh; font-family:Inter,"PingFang SC","Microsoft YaHei UI",system-ui,sans-serif; color:var(--ink); background:#fff; }
+        button,input { font:inherit; }
+        .page { min-height:100vh; display:grid; place-items:center; padding:48px 24px; background:#fff; }
+        .auth { width:min(100%,400px); }
+        .brand { display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:28px; color:var(--primary); font-size:15px; font-weight:600; }
+        .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; color:#fff; background:var(--primary); font-size:12px; }
+        h1 { margin:0 0 32px; text-align:center; font-size:26px; font-weight:600; line-height:1.3; }
+        .form { display:grid; gap:18px; }
+        .field { position:relative; display:grid; gap:6px; }
+        .field span { color:var(--muted); font-size:13px; font-weight:500; }
+        input { width:100%; height:44px; padding:0 14px; border:1px solid var(--line); border-radius:10px; outline:none; color:var(--ink); background:var(--field); font-size:14px; transition:border-color .15s,box-shadow .15s,background .15s; }
+        input::placeholder { color:var(--faint); }
+        input:focus { border-color:var(--primary); background:#fff; box-shadow:0 0 0 3px rgba(77,107,254,.12); }
+        .password input { padding-right:52px; }
+        .toggle { position:absolute; right:6px; bottom:6px; width:32px; height:32px; display:grid; place-items:center; padding:0; border:0; border-radius:8px; color:var(--faint); background:transparent; cursor:pointer; }
+        .toggle:hover { color:var(--ink); background:#f3f4f6; }
+        .toggle svg { width:18px; height:18px; }
+        .message { display:none; padding:10px 14px; border-radius:10px; color:#b03a4d; background:#fef5f6; font-size:13px; }
+        .message.success { color:#0f7a55; background:#ecfbf4; }
+        .message.visible { display:block; }
+        .submit { width:100%; height:44px; margin-top:6px; border:0; border-radius:10px; color:#fff; background:var(--primary); font-size:15px; font-weight:600; cursor:pointer; transition:background .15s; }
+        .submit:hover { background:var(--primary-dark); }
+        .register { margin:20px 0 0; text-align:center; color:var(--muted); font-size:13px; }
+        a { color:var(--primary); text-decoration:none; font-weight:500; }
+        a:hover { text-decoration:underline; }
+        @media (max-width:620px) { .page { padding:40px 20px; } h1 { margin-bottom:26px; } }
+    </style>
+</head>
+<body>
+<main class="page">
+    <section class="auth" aria-labelledby="title">
+        <div class="brand"><span class="brand-mark">AI</span><span>WECHAT ASSISTANT</span></div>
+        <h1 id="title">登录账号</h1>
+        <form class="form" method="post" action="/login">
+            <label class="field"><span>账号</span><input name="username" type="text" autocomplete="username" maxlength="100" placeholder="请输入账号或邮箱" required autofocus></label>
+            <label class="field password"><span>密码</span><input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" placeholder="请输入密码" required><button class="toggle" type="button" aria-label="显示密码" aria-pressed="false" data-password-toggle="password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+            <div class="message" id="message" role="alert"></div>
+            <button class="submit" type="submit">登录</button>
+        </form>
+        <p class="register">没有账号？ <a href="/register">立即注册</a></p>
+    </section>
+</main>
+<script>
+    const params = new URLSearchParams(location.search);
+    const message = document.getElementById('message');
+    if (params.has('error')) {
+        message.textContent = '账号或密码错误，请重新输入。';
+        message.classList.add('visible');
+    } else if (params.has('logout')) {
+        message.textContent = '你已安全退出。';
+        message.classList.add('visible', 'success');
+    }
+    document.querySelector('[data-password-toggle]').addEventListener('click', event => {
+        const button = event.currentTarget;
+        const input = document.getElementById(button.dataset.passwordToggle);
+        const visible = input.type === 'text';
+        input.type = visible ? 'password' : 'text';
+        button.setAttribute('aria-label', visible ? '显示密码' : '隐藏密码');
+        button.setAttribute('aria-pressed', String(!visible));
+    });
+</script>
+</body>
+</html>

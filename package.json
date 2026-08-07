@@ -1,0 +1,8 @@
+{
+  "name": "wechatbot2-web-workbench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:web": "node --test src/test/js/*.test.mjs"
+  }
+}

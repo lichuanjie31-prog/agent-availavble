@@ -1,0 +1,49 @@
+HELP.md
+target/
+.m2/
+work-tmp/
+.playwright-mcp/
+.data/
+.env.qdrant
+.mvn/wrapper/maven-wrapper.jar
+.mvn/tmp/*
+!.mvn/tmp/.gitkeep
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# Claude Code 本机配置，不应提交到共享仓库
+.claude/settings.local.json
+.gstack/
+
+# Temporary files
+_npm_cache_tmp/
+_slidep_extract/
+agent-demo-ppt/

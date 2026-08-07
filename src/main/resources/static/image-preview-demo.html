@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图片解析效果预览</title>
+  <link rel="stylesheet" href="/web-chat.css">
+  <style>
+    body { background: #fff; }
+    .demo-shell {
+      width: 880px;
+      margin: 30px auto;
+      padding: 16px;
+    }
+    .demo-title {
+      margin: 0 0 16px;
+      color: #6b7280;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .demo-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .demo-col h3 {
+      margin: 0 0 4px;
+      color: #1f2329;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .demo-col p {
+      margin: 0 0 12px;
+      color: #9ca3af;
+      font-size: 11px;
+    }
+    .demo-col .composer { min-height: 110px; }
+  </style>
+</head>
+<body>
+<div class="demo-shell">
+  <p class="demo-title">图片解析效果 · 顺时针填充 + 发送按钮锁定</p>
+  <div class="demo-stage">
+
+    <div class="demo-col">
+      <h3>解析中（PROCESSING）</h3>
+      <p>蒙层 + 顺时针填充的浅白色圆环 + 锁定按钮</p>
+      <form class="composer composer-with-images" onsubmit="return false">
+        <div class="image-preview-bar">
+          <div class="image-preview is-processing">
+            <img src="https://picsum.photos/seed/a/200/200" alt="">
+            <svg class="image-progress" viewBox="0 0 36 36" aria-hidden="true">
+              <circle class="track" cx="18" cy="18" r="15"></circle>
+              <circle class="arc" cx="18" cy="18" r="15" style="stroke-dashoffset: 49.21"></circle>
+            </svg>
+            <button class="image-remove" type="button">×</button>
+            <span class="image-status">解析中</span>
+          </div>
+          <div class="image-preview is-processing">
+            <img src="https://picsum.photos/seed/b/200/200" alt="">
+            <svg class="image-progress" viewBox="0 0 36 36" aria-hidden="true">
+              <circle class="track" cx="18" cy="18" r="15"></circle>
+              <circle class="arc" cx="18" cy="18" r="15" style="stroke-dashoffset: 73"></circle>
+            </svg>
+            <button class="image-remove" type="button">×</button>
+            <span class="image-status">解析中</span>
+          </div>
+        </div>
+        <label class="composer-input"><textarea rows="1">请帮我看看这张图</textarea></label>
+        <button class="send-button is-locked" type="submit" disabled>↑</button>
+      </form>
+    </div>
+
+    <div class="demo-col">
+      <h3>解析完成（READY）</h3>
+      <p>蒙层消失，发送按钮恢复蓝色可点击</p>
+      <form class="composer composer-with-images" onsubmit="return false">
+        <div class="image-preview-bar">
+          <div class="image-preview">
+            <img src="https://picsum.photos/seed/a/200/200" alt="">
+            <button class="image-remove" type="button">×</button>
+          </div>
+          <div class="image-preview">
+            <img src="https://picsum.photos/seed/b/200/200" alt="">
+            <button class="image-remove" type="button">×</button>
+          </div>
+        </div>
+        <label class="composer-input"><textarea rows="1">请帮我看看这张图</textarea></label>
+        <button class="send-button" type="submit">↑</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

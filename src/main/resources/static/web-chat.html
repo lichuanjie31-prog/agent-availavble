@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AI 助手工作台</title>
+  <link rel="stylesheet" href="/web-chat.css">
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="conversationPanel" aria-label="会话导航">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.9 4.9 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8-.9-4.9-3.1-7.1-8-8 4.9-.9 7.1-3.1 8-8Z" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="currentColor" opacity=".55"/></svg>
+      </div>
+      <div><strong>AI 助手</strong></div>
+      <button class="icon-button mobile-only" data-close="left" aria-label="关闭会话栏">×</button>
+    </div>
+
+    <button class="new-chat" id="newConversation" type="button">
+      <span aria-hidden="true">＋</span> 开启新对话
+    </button>
+
+    <label class="search-field">
+      <span class="sr-only">搜索会话</span>
+      <input id="conversationSearch" type="search" placeholder="搜索会话" autocomplete="off">
+    </label>
+
+    <section class="conversation-section" aria-labelledby="recentTitle">
+      <div class="section-heading"><h2 id="recentTitle">最近会话</h2><span id="conversationCount">0</span></div>
+      <div class="conversation-list" id="conversationList"></div>
+    </section>
+
+    <section class="quick-section" aria-labelledby="quickTitle">
+      <h2 id="quickTitle">快速开始</h2>
+      <div class="quick-grid">
+        <button type="button" data-prompt="请帮我总结以下内容：\n">总结</button>
+        <button type="button" data-prompt="请帮我把以下内容改写得更清晰：\n">改写</button>
+        <button type="button" data-prompt="请查询今天的天气：">天气</button>
+        <button type="button" data-prompt="请帮我进行计算：">计算</button>
+      </div>
+    </section>
+
+    <div class="sidebar-footer">
+      <span class="usage-dot" aria-hidden="true"></span>
+      <span id="usageLabel">请先登录</span>
+      <a href="#" id="loginLink" data-state="login">登录</a>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <button class="icon-button mobile-only" id="openConversations" aria-label="打开会话栏">☰</button>
+      <div class="conversation-title">
+        <span>当前会话</span>
+        <strong id="currentConversationTitle">新的对话</strong>
+      </div>
+      <div class="topbar-actions">
+        <span class="connection-badge" id="connectionBadge"><i></i> 已就绪</span>
+        <button class="context-toggle" id="toggleContext" type="button" aria-expanded="false">
+          上下文 <span id="contextCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="chat-stage" aria-label="聊天内容">
+      <div class="message-scroll" id="messageScroll" tabindex="0">
+        <section class="welcome" id="welcomePanel">
+          <div class="welcome-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.9 4.9 3.1 7.1 8 8-4.9.9-7.1 3.1-8 8-.9-4.9-3.1-7.1-8-8 4.9-.9 7.1-3.1 8-8Z" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="currentColor" opacity=".55"/></svg>
+          </div>
+          <h1>Hi，我是 AI 助手</h1>
+          <p>有什么我可以帮你的？</p>
+          <div class="starter-list">
+            <button type="button" data-prompt="帮我规划今天最重要的三件事">帮我规划今天最重要的三件事 <span>↗</span></button>
+            <button type="button" data-prompt="帮我总结一段内容，并列出关键结论">帮我总结内容并提炼结论 <span>↗</span></button>
+            <button type="button" data-prompt="查询杭州今天的天气，并给出出行建议">查询天气并给出出行建议 <span>↗</span></button>
+          </div>
+        </section>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </div>
+
+      <button class="back-to-bottom" id="backToBottom" type="button" hidden>↓ 回到底部</button>
+
+      <div class="composer-wrap">
+        <div class="error-banner" id="errorBanner" role="alert" hidden></div>
+        <form class="composer" id="chatForm">
+          <div class="image-preview-bar" id="imagePreviewBar" hidden></div>
+          <input class="sr-only" id="fileInput" type="file"
+                 accept=".pdf,.doc,.docx,.txt,.md,.markdown,image/png,image/jpeg,image/webp" multiple>
+          <button class="attach-button" id="attachButton" type="button" aria-label="上传文件" title="上传文件">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <label class="composer-input">
+            <span class="sr-only">输入消息</span>
+            <textarea id="messageInput" rows="1" maxlength="12000" placeholder="给 AI 助手发送消息"></textarea>
+          </label>
+          <button class="stop-button" id="stopButton" type="button" hidden>停止</button>
+          <button class="send-button" id="sendButton" type="submit" aria-label="发送消息">↑</button>
+        </form>
+        <p class="composer-note">AI 可能会出错，请核对重要信息。</p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="context-panel" id="contextPanel" aria-label="会话上下文">
+    <div class="context-header">
+      <div><span>SESSION TRACE</span><h2>上下文轨迹</h2></div>
+      <button class="icon-button" id="closeContext" aria-label="关闭上下文栏">×</button>
+    </div>
+
+    <section class="trace-card" aria-labelledby="traceTitle">
+      <div class="trace-heading"><h3 id="traceTitle">Agent 进度</h3><span id="traceState">等待任务</span></div>
+      <ol class="trace-list" id="traceList">
+        <li data-step="UNDERSTANDING"><i></i><div><strong>理解问题</strong><small>识别意图和上下文</small></div></li>
+        <li data-step="PROCESSING"><i></i><div><strong>处理请求</strong><small>选择能力并执行</small></div></li>
+        <li data-step="COMPLETED"><i></i><div><strong>整理结果</strong><small>生成可读回答</small></div></li>
+      </ol>
+    </section>
+
+    <section class="context-section" aria-labelledby="fileTitle">
+      <div class="section-heading"><h3 id="fileTitle">当前文件</h3><span id="fileCount">0</span></div>
+      <div class="empty-context" id="attachmentList">
+        <div aria-hidden="true">⌁</div>
+        <p>这个会话还没有文件</p>
+        <small>登录后可以上传 PDF、Word、TXT 和 Markdown</small>
+      </div>
+    </section>
+
+    <section class="context-section" aria-labelledby="toolTitle">
+      <div class="section-heading"><h3 id="toolTitle">工具记录</h3><span id="toolCount">0</span></div>
+      <p class="context-placeholder" id="toolSummary">工具执行时会在这里留下摘要。</p>
+    </section>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+</div>
+
+<!-- 登录弹窗 -->
+<div class="login-modal" id="loginModal" hidden>
+  <div class="login-modal-backdrop"></div>
+  <div class="login-modal-content">
+    <div class="login-modal-header">
+      <h2>登录账号</h2>
+      <button class="login-modal-close" id="closeLoginModal" type="button">×</button>
+    </div>
+    <form class="login-modal-form" id="loginModalForm">
+      <div class="login-modal-field">
+        <label for="modalUsername">账号</label>
+        <input id="modalUsername" type="text" autocomplete="username" placeholder="请输入账号或邮箱" required>
+      </div>
+      <div class="login-modal-field">
+        <label for="modalPassword">密码</label>
+        <input id="modalPassword" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+      </div>
+      <div class="login-modal-error" id="loginModalError" hidden></div>
+      <button class="login-modal-submit" type="submit">登录</button>
+    </form>
+    <p class="login-modal-register">没有账号？ <a href="/register" target="_blank">立即注册</a></p>
+  </div>
+</div>
+
+<script src="/vendor/marked.min.js"></script>
+<script src="/vendor/purify.min.js"></script>
+<script type="module" src="/web-chat.js"></script>
+</body>
+</html>

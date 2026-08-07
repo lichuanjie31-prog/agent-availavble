@@ -1,0 +1,1 @@
+This directory keeps Maven and Surefire temporary files outside the Windows user path.
